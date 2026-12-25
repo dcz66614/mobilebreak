@@ -1,0 +1,146 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{graphicx,booktabs}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\sloppy
+\title{MobileBreak: Obsidian Plugins Declaring Mobile Support That Require Node/Electron at Load Time}
+\author{MobileBreak measurement note}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Obsidian plugins that need Node.js or Electron APIs must declare
+\texttt{isDesktopOnly: true}; otherwise the mobile app offers them for
+install, and official guidance forbids top-level Node module use in
+mobile-declared plugins \cite{mobile,checklist}. We executed the shipped
+\texttt{main.js} bundle of a stratified sample of 1{,}000 community
+plugins (top-200 census by downloads plus 800 random from the remaining
+11{,}945; frame 12{,}145) in a mobile-shaped loader sandbox with a dual
+oracle. Among 681 determinable plugins declaring
+\texttt{isDesktopOnly: false}, 17 (2.50\%, Wilson 95\% CI 1.56--3.96\%)
+execute an unguarded Node/Electron \texttt{require()} during bundle
+initialisation. The frame-weighted rate is 1.21\%, but the phenomenon
+concentrates where users are: 8.21\% (11/134) in the top-200 census and
+8.74\% download-weighted, versus 1.10\% (6/547) in the rest. Five of the
+17 crash during initialisation under an undefined-returning mobile
+\texttt{require}; twelve load with the module silently undefined.
+\end{abstract}
+
+\section{Introduction}
+The Obsidian community directory lists over twelve thousand plugins.
+Mobile Obsidian runs in a webview without Node.js or Electron APIs
+\cite{mobile}; a plugin needing them must set \texttt{isDesktopOnly: true}
+so mobile users are not offered it. For plugins declaring mobile support,
+official guidance is explicit: do not use Node modules such as
+\texttt{fs}, \texttt{path} or \texttt{electron} at the top level; gate
+behind \texttt{Platform} and require dynamically \cite{checklist}. A
+source linter enforces this on developer code \cite{eslint}, and a
+single-plugin build check evaluates bundles in a mobile-shaped context
+\cite{toolkit}. What neither reports is the population rate in shipped
+bundles, including transitive bundled dependencies. A static scan of 60
+plugins found seven importing \texttt{child\_process} while declaring
+mobile support \cite{scan60}, but static import presence cannot separate
+guarded, call-time and unguarded top-level requires. We measure the
+executed behaviour.
+
+\section{Method}
+Frame: \texttt{community-plugins.json} from \texttt{obsidianmd/obsidian-releases}
+frozen 25 December 2026 (12{,}148 entries, 3 removed-list ids excluded,
+frame 12{,}145), joined with download/update statistics. Sample (seed
+9602, frozen before collection): census of the top 200 by downloads plus
+800 uniformly random from the remaining 11{,}945. For each plugin we
+fetched the latest GitHub release \texttt{manifest.json} and
+\texttt{main.js} (12\,MB cap; 4 oversize). Eligible means
+\texttt{isDesktopOnly === false} in the release manifest (749/1{,}000;
+245 desktop-only, 6 manifest fetch errors).
+
+Each eligible bundle ran in a Node \texttt{vm} context shaped like mobile
+Obsidian: \texttt{Platform.isMobile} true, permissive \texttt{obsidian}
+and CodeMirror/Lezer external stubs (app-provided), DOM stubs, no
+\texttt{process}/\texttt{Buffer}, 2\,s timeout, in a throwaway subprocess.
+Two oracles: \emph{throw} --- \texttt{require} of a Node builtin or
+\texttt{electron} raises, so any unguarded top-level require is detected
+(guarded and try-caught requires pass); \emph{undefined} --- such
+\texttt{require} returns \texttt{undefined}, matching the mobile loader
+behaviour documented by the Dev Toolkit \cite{toolkit}, so we can split
+load-time crashes from silent crippling. Headline positive = throw oracle
+raises; strict positive = undefined oracle also crashes during
+initialisation after attempting such a require. Determinable = resolved,
+unconditional-require or strict (681); 64 sandbox-indeterminate cases
+(missing DOM/API stubs or other-module requires) are excluded from the
+denominator and bounded by Manski limits. A pilot (seed 9601, $n=300$)
+passed pre-set gates (eligible 227, indeterminate 9.7\%, 10 headline
+positives) after correcting the originally ideated throwing-only oracle
+to this dual design; the correction and gates are recorded in
+\texttt{SPEC\_FREEZE.md}. Manual audit: all 17 positives plus 23 random
+resolved/indeterminate cases read case by case (single annotator), 40/40
+agreed with the classifier. The \texttt{mobile-break} CLI shares the same
+sandbox and classifier (exit 1 strict, 0 otherwise determinable, 2
+indeterminate).
+
+\section{Results}
+\begin{figure}[h]
+\centering\includegraphics[width=0.85\textwidth]{../figures/fig1_rates.pdf}
+\caption{Headline-positive rates. The frame-weighted rate is small; the
+top-200 and download-weighted rates are roughly seven times larger.}
+\end{figure}
+
+Headline: 17/681 = 2.50\% unweighted (Wilson 1.56--3.96\%);
+frame-weighted \textbf{1.21\%} (estimated $\approx$101 positives among
+$\approx$8{,}301 determinable mobile-declared plugins in frame);
+strict load-break 5/681 = 0.73\%, frame-weighted 0.56\%. Composition of
+the 749 eligible: resolved 664, unconditional-require 12, strict 5,
+indeterminate 64, oversize 4. Manski bounds over eligible:
+[2.27\%, 11.35\%].
+
+The signal concentrates in popular plugins: top-200 census 11/134 =
+8.21\% (Wilson 4.65--14.10\%) versus rest 6/547 = 1.10\%
+(0.50--2.37\%); download-weighted 8.74\%. Positives span 17 distinct
+authors; first attempted module: \texttt{path} 6, \texttt{electron} 5,
+\texttt{child\_process}, \texttt{timers/promises}, \texttt{events},
+\texttt{buffer}, \texttt{fs}, \texttt{http} 1 each. Examples: Obsidian
+Git (3.67M downloads, strict; requires \texttt{path}/\texttt{child\_process}
+at init), Reminder (strict, \texttt{electron}), Another Quick Switcher
+and MarkMind (unconditional). Recency does not eliminate the problem:
+updated 2025+ 14/613 = 2.28\%; updated after 12 May 2026 (the community
+auto-review change) 9/539 = 1.67\% versus before 8/142 = 5.63\% ---
+consistent with review helping, but the after-group is dominated by
+recently updated popular plugins, so we do not claim a causal effect.
+
+\section{Limitations}
+The sandbox models, but is not, a physical phone: stub incompleteness
+leaves 64/749 eligible indeterminate, and a strict crash is attributed
+when initialisation fails after a Node/Electron require attempt (manual
+audit found no unrelated-cause strict case after stub fixes; one
+initially strict case, Map View, was reclassified unconditional after a
+missing DOM global was stubbed). Electron is treated as unavailable,
+per official docs; if the app stubs it, electron-first positives (5)
+would soften to crippled features. We measure load-time behaviour only:
+resolved plugins may still crash on later feature use, so rates are a
+lower bound on mobile breakage. Latest-release assets only; directory
+frame only; novelty search targeted, not systematic.
+
+\section{Conclusion}
+Mobile-declared Obsidian plugins rarely require Node/Electron at load
+time in the long tail (1.21\% frame-weighted), but among the plugins
+users actually install the rate is 8.21\% in the top 200 and 8.74\%
+download-weighted, with five sampled plugins crashing at load under a
+mobile-shaped loader. Executing shipped bundles, not scanning source,
+is what separates this from guarded, legitimate desktop features.
+
+\begin{thebibliography}{9}
+\bibitem{mobile} Obsidian Developer Documentation, Mobile development.
+\url{https://docs.obsidian.md/plugins/mobile} (read 2026-12-25).
+\bibitem{checklist} Obsidian October plugin self-critique checklist.
+\url{https://docs.obsidian.md/oo/plugin} (read 2026-12-25).
+\bibitem{eslint} eslint-plugin-obsidianmd, \texttt{no-nodejs-modules} rule.
+\url{https://npm.io/package/eslint-plugin-obsidianmd} (read 2026-12-25).
+\bibitem{toolkit} Obsidian Dev Toolkit, obsidian-plugin-mobile-load-check.
+\url{https://mnaoumov.dev/obsidian-dev-toolkit/api/bundlers/obsidian-plugin-mobile-load-check/}
+(read 2026-12-25).
+\bibitem{scan60} I scanned 60 Obsidian community plugins locally.
+\url{https://dev.to/900_bytes/i-scanned-60-obsidian-community-plugins-locally-here-is-what-runs-inside-your-vault-2029}
+(read 2026-12-25).
+\end{thebibliography}
+\end{document}

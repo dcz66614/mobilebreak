@@ -1,0 +1,247 @@
+{
+ "seed": 9603,
+ "n": 40,
+ "annotator": "single (Muse)",
+ "cases": [
+  {
+   "id": "obsidian-reminder-plugin",
+   "status": "strict_positive",
+   "agree": true,
+   "note": "manifest isDesktopOnly=False v1.10.5; throw=mobile_unavailable undef=error attempted=['electron'] error=Cannot read properties of undefined (reading 'get')"
+  },
+  {
+   "id": "obsidian-another-quick-switcher",
+   "status": "unconditional_require",
+   "agree": true,
+   "note": "manifest isDesktopOnly=False v14.9.0; throw=mobile_unavailable undef=loaded attempted=['child_process'] error=None"
+  },
+  {
+   "id": "url-into-selection",
+   "status": "unconditional_require",
+   "agree": true,
+   "note": "manifest isDesktopOnly=False v1.11.4; throw=mobile_unavailable undef=loaded attempted=['path'] error=None"
+  },
+  {
+   "id": "obsidian-auto-link-title",
+   "status": "unconditional_require",
+   "agree": true,
+   "note": "manifest isDesktopOnly=False v1.5.5; throw=mobile_unavailable undef=loaded attempted=['electron'] error=None"
+  },
+  {
+   "id": "code-styler",
+   "status": "unconditional_require",
+   "agree": true,
+   "note": "manifest isDesktopOnly=False v1.1.7; throw=mobile_unavailable undef=loaded attempted=['path'] error=None"
+  },
+  {
+   "id": "obsidian-git",
+   "status": "strict_positive",
+   "agree": true,
+   "note": "manifest isDesktopOnly=False v2.45.0; throw=mobile_unavailable undef=error attempted=['path', 'child_process', 'os', 'fs/promises'] error=Cannot read properties of undefined (reading 'get')"
+  },
+  {
+   "id": "obsidian-custom-attachment-location",
+   "status": "unconditional_require",
+   "agree": true,
+   "note": "manifest isDesktopOnly=False v17.7.0; throw=mobile_unavailable undef=loaded attempted=['electron', 'electron'] error=None"
+  },
+  {
+   "id": "metadata-menu",
+   "status": "unconditional_require",
+   "agree": true,
+   "note": "manifest isDesktopOnly=False v0.8.12; throw=mobile_unavailable undef=loaded attempted=['timers/promises', 'timers/promises', 'timers/promises', 'timers/promises'] error=None"
+  },
+  {
+   "id": "obsidian-link-embed",
+   "status": "unconditional_require",
+   "agree": true,
+   "note": "manifest isDesktopOnly=False v2.10.5; throw=mobile_unavailable undef=loaded attempted=['path', 'crypto', 'electron'] error=None"
+  },
+  {
+   "id": "obsidian-map-view",
+   "status": "unconditional_require",
+   "agree": true,
+   "note": "manifest isDesktopOnly=False v6.1.4; throw=mobile_unavailable undef=loaded attempted=['path', 'child_process'] error=None"
+  },
+  {
+   "id": "obsidian-markmind",
+   "status": "unconditional_require",
+   "agree": true,
+   "note": "manifest isDesktopOnly=False v3.7.5; throw=mobile_unavailable undef=loaded attempted=['electron', 'fs', 'crypto', 'path'] error=None"
+  },
+  {
+   "id": "latex-compiler",
+   "status": "unconditional_require",
+   "agree": true,
+   "note": "manifest isDesktopOnly=False v1.0.7; throw=mobile_unavailable undef=loaded attempted=['electron'] error=None"
+  },
+  {
+   "id": "simple-graph-builder",
+   "status": "strict_positive",
+   "agree": true,
+   "note": "manifest isDesktopOnly=False v0.12.4; throw=mobile_unavailable undef=error attempted=['events'] error=Cannot read properties of undefined (reading 'EventEmitter')"
+  },
+  {
+   "id": "lighthouse",
+   "status": "unconditional_require",
+   "agree": true,
+   "note": "manifest isDesktopOnly=False v1.3.0; throw=mobile_unavailable undef=loaded attempted=['path'] error=None"
+  },
+  {
+   "id": "github-wiki-sync",
+   "status": "strict_positive",
+   "agree": true,
+   "note": "manifest isDesktopOnly=False v1.1.0; throw=mobile_unavailable undef=error attempted=['buffer'] error=Cannot read properties of undefined (reading 'Buffer')"
+  },
+  {
+   "id": "local-media-embedder",
+   "status": "unconditional_require",
+   "agree": true,
+   "note": "manifest isDesktopOnly=False v0.1.4; throw=mobile_unavailable undef=loaded attempted=['fs', 'path'] error=None"
+  },
+  {
+   "id": "s3-attachments-storage",
+   "status": "strict_positive",
+   "agree": true,
+   "note": "manifest isDesktopOnly=False v0.1.2; throw=mobile_unavailable undef=error attempted=['http', 'fs', 'path', 'stream'] error=Cannot read properties of undefined (reading 'EventEmitter')"
+  },
+  {
+   "id": "latex-references",
+   "status": "resolved",
+   "agree": true,
+   "note": "manifest isDesktopOnly=False v1.0.0; throw=loaded undef=loaded attempted=[] error=None"
+  },
+  {
+   "id": "zettelkasten-outliner",
+   "status": "resolved",
+   "agree": true,
+   "note": "manifest isDesktopOnly=False v1.0.2; throw=loaded undef=loaded attempted=[] error=None"
+  },
+  {
+   "id": "floating-toc",
+   "status": "resolved",
+   "agree": true,
+   "note": "manifest isDesktopOnly=False v2.7.1; throw=loaded undef=loaded attempted=[] error=None"
+  },
+  {
+   "id": "mdbridge",
+   "status": "resolved",
+   "agree": true,
+   "note": "manifest isDesktopOnly=False v0.9.4; throw=loaded undef=loaded attempted=[] error=None"
+  },
+  {
+   "id": "obsidian42-brat",
+   "status": "resolved",
+   "agree": true,
+   "note": "manifest isDesktopOnly=False v2.2.0; throw=loaded undef=loaded attempted=[] error=None"
+  },
+  {
+   "id": "binderwise",
+   "status": "resolved",
+   "agree": true,
+   "note": "manifest isDesktopOnly=False v0.2.2; throw=loaded undef=loaded attempted=[] error=None"
+  },
+  {
+   "id": "obsidian-annotator",
+   "status": "resolved",
+   "agree": true,
+   "note": "manifest isDesktopOnly=False v0.3.10; throw=loaded undef=loaded attempted=[] error=None"
+  },
+  {
+   "id": "folder-note-plugin",
+   "status": "resolved",
+   "agree": true,
+   "note": "manifest isDesktopOnly=False v0.7.3; throw=loaded undef=loaded attempted=[] error=None"
+  },
+  {
+   "id": "obsidian-relative-line-numbers",
+   "status": "sandbox_indeterminate",
+   "agree": true,
+   "note": "manifest isDesktopOnly=False v3.0.0; throw=error undef=error attempted=[] error=import_state.Compartment is not a constructor"
+  },
+  {
+   "id": "tiff-viewer",
+   "status": "resolved",
+   "agree": true,
+   "note": "manifest isDesktopOnly=False v1.2.6; throw=loaded undef=loaded attempted=[] error=None"
+  },
+  {
+   "id": "scribe-of-lagash-visualization",
+   "status": "resolved",
+   "agree": true,
+   "note": "manifest isDesktopOnly=False v1.1.0; throw=loaded undef=loaded attempted=[] error=None"
+  },
+  {
+   "id": "smart-relations",
+   "status": "resolved",
+   "agree": true,
+   "note": "manifest isDesktopOnly=False v0.1.2; throw=loaded undef=loaded attempted=[] error=None"
+  },
+  {
+   "id": "wayfinder",
+   "status": "resolved",
+   "agree": true,
+   "note": "manifest isDesktopOnly=False v1.1.0; throw=loaded undef=loaded attempted=[] error=None"
+  },
+  {
+   "id": "deepseek-chat",
+   "status": "resolved",
+   "agree": true,
+   "note": "manifest isDesktopOnly=False v0.2.1; throw=loaded undef=loaded attempted=[] error=None"
+  },
+  {
+   "id": "better-mermaid",
+   "status": "resolved",
+   "agree": true,
+   "note": "manifest isDesktopOnly=False v1.0.8; throw=loaded undef=loaded attempted=[] error=None"
+  },
+  {
+   "id": "sitelen-pona",
+   "status": "resolved",
+   "agree": true,
+   "note": "manifest isDesktopOnly=False v1.0.1; throw=loaded undef=loaded attempted=[] error=None"
+  },
+  {
+   "id": "smart-link-alias",
+   "status": "resolved",
+   "agree": true,
+   "note": "manifest isDesktopOnly=False v1.0.0; throw=loaded undef=loaded attempted=[] error=None"
+  },
+  {
+   "id": "vault-stickies-bridge",
+   "status": "resolved",
+   "agree": true,
+   "note": "manifest isDesktopOnly=False v1.4.0; throw=loaded undef=loaded attempted=[] error=None"
+  },
+  {
+   "id": "mark-kit",
+   "status": "resolved",
+   "agree": true,
+   "note": "manifest isDesktopOnly=False v0.1.0; throw=loaded undef=loaded attempted=[] error=None"
+  },
+  {
+   "id": "meld-encrypt",
+   "status": "resolved",
+   "agree": true,
+   "note": "manifest isDesktopOnly=False v3.1.1; throw=loaded undef=loaded attempted=[] error=None"
+  },
+  {
+   "id": "canvas-mindmap",
+   "status": "resolved",
+   "agree": true,
+   "note": "manifest isDesktopOnly=False v1.0.2; throw=loaded undef=loaded attempted=[] error=None"
+  },
+  {
+   "id": "shortcut-bar",
+   "status": "resolved",
+   "agree": true,
+   "note": "manifest isDesktopOnly=False v0.2.0; throw=loaded undef=loaded attempted=[] error=None"
+  },
+  {
+   "id": "custom-counter",
+   "status": "resolved",
+   "agree": true,
+   "note": "manifest isDesktopOnly=False v1.0.1; throw=loaded undef=loaded attempted=[] error=None"
+  }
+ ]
+}

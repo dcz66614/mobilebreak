@@ -1,0 +1,373 @@
+{
+ "frame": 12145,
+ "sample": 1000,
+ "seed": 9602,
+ "counts": {
+  "desktop_only": 245,
+  "resolved": 664,
+  "sandbox_indeterminate": 64,
+  "oversize": 4,
+  "strict_positive": 5,
+  "unconditional_require": 12,
+  "manifest_fetch_error": 6
+ },
+ "eligible": 749,
+ "determinable": 681,
+ "headline_unweighted": {
+  "k": 17,
+  "strict_k": 5,
+  "n": 681,
+  "pct": 2.5,
+  "strict_pct": 0.73,
+  "wilson95": [
+   1.56,
+   3.96
+  ]
+ },
+ "headline_frame_weighted_pct": 1.21,
+ "strict_frame_weighted_pct": 0.56,
+ "estimated_determinable_in_frame": 8301,
+ "estimated_positives_in_frame": 101,
+ "download_weighted_pct": 8.74,
+ "by_stratum": {
+  "top": {
+   "k": 11,
+   "strict_k": 2,
+   "n": 134,
+   "pct": 8.21,
+   "strict_pct": 1.49,
+   "wilson95": [
+    4.65,
+    14.1
+   ]
+  },
+  "rest": {
+   "k": 6,
+   "strict_k": 3,
+   "n": 547,
+   "pct": 1.1,
+   "strict_pct": 0.55,
+   "wilson95": [
+    0.5,
+    2.37
+   ]
+  }
+ },
+ "recent_2025plus": {
+  "k": 14,
+  "strict_k": 4,
+  "n": 613,
+  "pct": 2.28,
+  "strict_pct": 0.65,
+  "wilson95": [
+   1.37,
+   3.8
+  ]
+ },
+ "pre_2025": {
+  "k": 3,
+  "strict_k": 1,
+  "n": 68,
+  "pct": 4.41,
+  "strict_pct": 1.47,
+  "wilson95": [
+   1.51,
+   12.19
+  ]
+ },
+ "after_2026_05_12": {
+  "k": 9,
+  "strict_k": 4,
+  "n": 539,
+  "pct": 1.67,
+  "strict_pct": 0.74,
+  "wilson95": [
+   0.88,
+   3.14
+  ]
+ },
+ "before_2026_05_12": {
+  "k": 8,
+  "strict_k": 1,
+  "n": 142,
+  "pct": 5.63,
+  "strict_pct": 0.7,
+  "wilson95": [
+   2.88,
+   10.72
+  ]
+ },
+ "leave_top_author_out": {
+  "k": 16,
+  "strict_k": 4,
+  "n": 680,
+  "pct": 2.35,
+  "strict_pct": 0.59,
+  "wilson95": [
+   1.45,
+   3.79
+  ]
+ },
+ "top_author": {
+  "author": "uphy",
+  "positives": 1
+ },
+ "positive_authors": 17,
+ "first_attempted_module": {
+  "path": 6,
+  "electron": 5,
+  "child_process": 1,
+  "timers/promises": 1,
+  "events": 1,
+  "buffer": 1,
+  "fs": 1,
+  "http": 1
+ },
+ "manski_eligible_pct": [
+  2.27,
+  11.35
+ ],
+ "positives": [
+  {
+   "id": "obsidian-git",
+   "repo": "vinzent03/obsidian-git",
+   "author": "Vinzent",
+   "status": "strict_positive",
+   "version": "2.45.0",
+   "downloads": 3668533,
+   "updated": "2026-12-18",
+   "attempted": [
+    "path",
+    "child_process",
+    "os",
+    "fs/promises",
+    "path"
+   ],
+   "undef_error": "Cannot read properties of undefined (reading 'get')"
+  },
+  {
+   "id": "obsidian-markmind",
+   "repo": "markmindckm/obsidian-markmind",
+   "author": "markmindckm",
+   "status": "unconditional_require",
+   "version": "3.7.5",
+   "downloads": 639217,
+   "updated": "2026-11-03",
+   "attempted": [
+    "electron",
+    "fs",
+    "crypto",
+    "path"
+   ],
+   "undef_error": null
+  },
+  {
+   "id": "url-into-selection",
+   "repo": "denolehov/obsidian-url-into-selection",
+   "author": "denolehov",
+   "status": "unconditional_require",
+   "version": "1.11.4",
+   "downloads": 547237,
+   "updated": "2025-08-27",
+   "attempted": [
+    "path"
+   ],
+   "undef_error": null
+  },
+  {
+   "id": "obsidian-auto-link-title",
+   "repo": "zolrath/obsidian-auto-link-title",
+   "author": "zolrath",
+   "status": "unconditional_require",
+   "version": "1.5.5",
+   "downloads": 402813,
+   "updated": "2024-12-04",
+   "attempted": [
+    "electron"
+   ],
+   "undef_error": null
+  },
+  {
+   "id": "obsidian-reminder-plugin",
+   "repo": "uphy/obsidian-reminder",
+   "author": "uphy",
+   "status": "strict_positive",
+   "version": "1.10.5",
+   "downloads": 389685,
+   "updated": "2026-12-23",
+   "attempted": [
+    "electron"
+   ],
+   "undef_error": "Cannot read properties of undefined (reading 'get')"
+  },
+  {
+   "id": "metadata-menu",
+   "repo": "mdelobelle/metadatamenu",
+   "author": "mdelobelle",
+   "status": "unconditional_require",
+   "version": "0.8.12",
+   "downloads": 377355,
+   "updated": "2026-02-11",
+   "attempted": [
+    "timers/promises",
+    "timers/promises",
+    "timers/promises",
+    "timers/promises",
+    "timers/promises"
+   ],
+   "undef_error": null
+  },
+  {
+   "id": "obsidian-another-quick-switcher",
+   "repo": "tadashi-aikawa/obsidian-another-quick-switcher",
+   "author": "tadashi-aikawa",
+   "status": "unconditional_require",
+   "version": "14.9.0",
+   "downloads": 266438,
+   "updated": "2026-09-09",
+   "attempted": [
+    "child_process"
+   ],
+   "undef_error": null
+  },
+  {
+   "id": "code-styler",
+   "repo": "mayurankv/Obsidian-Code-Styler",
+   "author": "mayurankv",
+   "status": "unconditional_require",
+   "version": "1.1.7",
+   "downloads": 256463,
+   "updated": "2024-02-23",
+   "attempted": [
+    "path"
+   ],
+   "undef_error": null
+  },
+  {
+   "id": "obsidian-map-view",
+   "repo": "esm7/obsidian-map-view",
+   "author": "esm7",
+   "status": "unconditional_require",
+   "version": "6.1.4",
+   "downloads": 185591,
+   "updated": "2026-03-22",
+   "attempted": [
+    "path",
+    "child_process"
+   ],
+   "undef_error": null
+  },
+  {
+   "id": "obsidian-custom-attachment-location",
+   "repo": "mnaoumov/obsidian-custom-attachment-location",
+   "author": "Michael Naumov",
+   "status": "unconditional_require",
+   "version": "17.7.0",
+   "downloads": 167718,
+   "updated": "2026-12-24",
+   "attempted": [
+    "electron",
+    "electron"
+   ],
+   "undef_error": null
+  },
+  {
+   "id": "obsidian-link-embed",
+   "repo": "seraphli/obsidian-link-embed",
+   "author": "seraphli",
+   "status": "unconditional_require",
+   "version": "2.10.5",
+   "downloads": 117702,
+   "updated": "2025-12-18",
+   "attempted": [
+    "path",
+    "crypto",
+    "electron"
+   ],
+   "undef_error": null
+  },
+  {
+   "id": "local-media-embedder",
+   "repo": "seyf1elislam/obsidian-LocalMediaEmbedder-plugin",
+   "author": "seyf1elislam",
+   "status": "unconditional_require",
+   "version": "0.1.4",
+   "downloads": 8536,
+   "updated": "2026-02-01",
+   "attempted": [
+    "fs",
+    "path"
+   ],
+   "undef_error": null
+  },
+  {
+   "id": "simple-graph-builder",
+   "repo": "junhewk/simple-graph-builder",
+   "author": "junhewk",
+   "status": "strict_positive",
+   "version": "0.12.4",
+   "downloads": 4760,
+   "updated": "2026-12-02",
+   "attempted": [
+    "events"
+   ],
+   "undef_error": "Cannot read properties of undefined (reading 'EventEmitter')"
+  },
+  {
+   "id": "s3-attachments-storage",
+   "repo": "ttax00/obsidian-s3",
+   "author": "ttax00",
+   "status": "strict_positive",
+   "version": "0.1.2",
+   "downloads": 4153,
+   "updated": "2023-06-11",
+   "attempted": [
+    "http",
+    "fs",
+    "path",
+    "stream",
+    "events"
+   ],
+   "undef_error": "Cannot read properties of undefined (reading 'EventEmitter')"
+  },
+  {
+   "id": "lighthouse",
+   "repo": "benjamincassidy/lighthouse",
+   "author": "benjamincassidy",
+   "status": "unconditional_require",
+   "version": "1.3.0",
+   "downloads": 1209,
+   "updated": "2026-07-08",
+   "attempted": [
+    "path"
+   ],
+   "undef_error": null
+  },
+  {
+   "id": "latex-compiler",
+   "repo": "kalmanmoshe/obsidian-latex-compiler",
+   "author": "moshe kalman weinstock",
+   "status": "unconditional_require",
+   "version": "1.0.7",
+   "downloads": 254,
+   "updated": "2026-12-01",
+   "attempted": [
+    "electron"
+   ],
+   "undef_error": null
+  },
+  {
+   "id": "github-wiki-sync",
+   "repo": "benpm/obsidian_github_wiki",
+   "author": "benpm",
+   "status": "strict_positive",
+   "version": "1.1.0",
+   "downloads": 254,
+   "updated": "2026-05-15",
+   "attempted": [
+    "buffer"
+   ],
+   "undef_error": "Cannot read properties of undefined (reading 'Buffer')"
+  }
+ ]
+}

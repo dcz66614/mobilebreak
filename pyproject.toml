@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "mobile-break"
+version = "0.1.0"
+description = "Audit Obsidian plugins declaring isDesktopOnly:false for load-time Node/Electron breakage"
+requires-python = ">=3.10"
+[project.scripts]
+mobile-break = "mobile_break.cli:main"
+[tool.setuptools]
+package-dir = {"" = "src"}
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.setuptools.package-data]
+mobile_break = ["sandbox.js"]
